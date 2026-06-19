@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Final Transmission</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.terminal-box{
+    width:90%;
+    max-width:900px;
+    margin:60px auto;
+    border:2px solid #00ff88;
+    padding:25px;
+    min-height:70vh;
+    text-align:left;
+
+    box-shadow:
+    0 0 20px rgba(0,255,136,0.2);
+}
+
+#terminalText{
+    font-size:1.3rem;
+    line-height:1.8;
+    white-space:pre-wrap;
+}
+
+.cursor{
+    animation: blink 1s infinite;
+}
+
+@keyframes blink{
+    50%{
+        opacity:0;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="terminal-box">
+
+<div id="terminalText"></div>
+
+</div>
+
+<script>
+
+const text = `
+
+> SYSTEM LOG
+
+> After extensive testing...
+
+> Debugging...
+
+> Rewriting CSS for the 37th time...
+
+> And fighting with mobile responsiveness...
+
+> I have officially reached the limits
+> of my HTML knowledge.
+
+> Unfortunately,
+> this is as far as the website can take you.
+
+> The next phase requires a slightly
+> more advanced technology.
+
+> Sid.
+
+> Therefore...
+
+> From this point onward,
+
+> The mission will no longer be handled
+> by this terminal.
+
+> It will be handled by the developer himself.
+
+> Roger and out. 📡
+
+`;
+
+let i = 0;
+
+function typeWriter() {
+
+    if(i < text.length){
+
+        document.getElementById("terminalText").innerHTML =
+        text.substring(0,i) + '<span class="cursor">█</span>';
+
+        i++;
+
+        setTimeout(typeWriter,35);
+    }
+
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>

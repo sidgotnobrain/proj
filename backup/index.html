@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Classified Terminal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="status">
+    SYS STATUS : ONLINE<br>
+    AUTH LEVEL : UNKNOWN
+</div>
+
+<div class="container">
+    <h1>CLASSIFICATION LEVEL : UNKNOWN</h1>
+
+    <p id="typing"></p>
+
+    <div class="hash">
+        AUTH KEY : 7A3D-91BF-2C77
+    </div>
+
+    <br>
+
+    <button onclick="window.location.href='verify.html'">
+    Continue
+</button>
+
+</div>
+
+<script>
+const text = "> Initializing...";
+let i = 0;
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 70);
+    }
+}
+
+typeWriter();
+</script>
+
+</body>
+</html>

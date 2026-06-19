@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>System Failure</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+body{
+    background:black;
+    color:#00ff88;
+    font-family:monospace;
+    overflow:auto;
+}
+
+#big404{
+
+    position:absolute;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    font-size:8rem;
+
+    text-shadow:
+    0 0 10px #00ff88,
+    0 0 30px #00ff88;
+}
+
+#terminal{
+
+    display:none;
+
+    width:90%;
+    max-width:900px;
+
+    margin:80px auto;
+
+    border:2px solid #00ff88;
+
+    padding:25px;
+
+    min-height:60vh;
+}
+
+#text{
+
+    font-size:1.3rem;
+
+    line-height:1.8;
+
+    white-space:pre-wrap;
+}
+
+.cursor{
+
+    animation: blink 1s infinite;
+}
+
+@keyframes blink{
+
+    50%{
+        opacity:0;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="big404">
+404 ERROR
+</div>
+
+<div id="terminal">
+
+<div id="text"></div>
+
+<br><br>
+
+<button
+id="continueBtn"
+style="display:none"
+onclick="window.location.href='final.html'">
+
+Continue →
+
+</button>
+
+</div>
+
+<script>
+
+/* Wait before switching */
+
+setTimeout(() => {
+
+    document.getElementById("big404").style.display="none";
+
+    document.getElementById("terminal").style.display="block";
+
+    typeText();
+
+},5000);
+
+
+/* Text that appears */
+
+const message = `
+
+> attempting recovery...
+
+> recovery successful
+
+> diagnostic complete
+
+> conclusion:
+
+> SID KI BANAI WEBSITE
+
+> CRASH NHI HOGI.
+
+> HAH!!
+
+`;
+
+let i = 0;
+
+function typeText(){
+
+    if(i < message.length){
+
+        document.getElementById("text").innerHTML =
+        message.substring(0,i) +
+        '<span class="cursor">█</span>';
+
+        i++;
+
+        setTimeout(typeText,35);
+
+    }
+
+    else{
+
+        document.getElementById("continueBtn").style.display="inline-block";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

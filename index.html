@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Classified Terminal</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="status">
+
+SYS STATUS : ONLINE<br>
+AUTH LEVEL : UNKNOWN
+
+</div>
+
+<div class="container">
+
+<div class="corner-frame">
+
+<h1 class="retro-title">
+
+PROJECT DIVA
+
+</h1>
+
+<p>
+
+> SYSTEM STATUS : ONLINE
+
+</p>
+
+<p>
+
+> CLASSIFICATION LEVEL : UNKNOWN
+
+</p>
+
+<p>
+
+> ACCESS LEVEL : RESTRICTED
+
+</p>
+
+<br>
+
+<p id="typing"></p>
+
+<br>
+
+<p>
+
+AUTHORIZATION CHECK
+
+</p>
+
+<div class="loading-box">
+
+<div class="loading-fill"></div>
+
+</div>
+
+<div class="hash">
+
+AUTH KEY : 7A3D-91BF-2C77
+
+</div>
+
+<br><br>
+
+<button onclick="window.location.href='verify.html'">
+
+CONTINUE
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const text = "> Initializing classified archive...";
+
+let i = 0;
+
+function typeWriter(){
+
+    if(i < text.length){
+
+        document.getElementById("typing").innerHTML += text.charAt(i);
+
+        i++;
+
+        setTimeout(typeWriter,60);
+
+    }
+
+}
+
+typeWriter();
+
+</script>
+
+</body>
+
+</html>

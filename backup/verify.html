@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Verification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>AUTHORIZATION CHECK</h1>
+    <p>> Verifying user...</p>
+
+<p id="status"></p>
+
+<div id="passwordBox" style="display:none;">
+    <input type="password" id="pass" placeholder="Enter Password">
+    <button onclick="checkPass()">Submit</button>
+</div>
+
+<p id="msg"></p>
+
+<button id="proceed" style="display:none;"
+onclick="window.location.href='choice.html'">
+Continue
+</button>
+
+</div>
+
+<p id="status"></p>
+
+<script>
+
+setTimeout(() => {
+    document.getElementById("status").innerHTML =
+    "STATUS : VERIFIED";
+
+    document.getElementById("passwordBox").style.display =
+    "block";
+
+}, 3000);
+
+function checkPass() {
+
+    document.getElementById("msg").innerHTML =
+    "Checking...";
+
+    setTimeout(() => {
+
+        document.getElementById("msg").innerHTML =
+        "Diva, you don't need a password.<br>System already trusts you.<br><br><b>ACCESS GRANTED</b>";
+
+        document.getElementById("proceed").style.display =
+        "inline";
+
+    }, 2000);
+
+}
+
+</script>
+
+</body>
+</html>

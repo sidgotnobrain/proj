@@ -1,0 +1,422 @@
+/* =====================================
+   RETRO TERMINAL / GOOGLE84 THEME
+===================================== */
+
+body{
+
+    background:#000;
+
+    color:#00ff88;
+
+    font-family:monospace;
+
+    margin:0;
+
+    padding:0;
+
+    min-height:100vh;
+
+    overflow-x:hidden;
+}
+
+/* =====================================
+   CRT SCANLINES
+===================================== */
+
+body::before{
+
+    content:"";
+
+    position:fixed;
+
+    inset:0;
+
+    background:
+    repeating-linear-gradient(
+        transparent,
+        transparent 2px,
+        rgba(255,255,255,0.03) 3px
+    );
+
+    pointer-events:none;
+
+    z-index:999;
+}
+
+/* =====================================
+   MAIN CONTAINER
+===================================== */
+
+.container{
+
+    width:92%;
+
+    max-width:1000px;
+
+    margin:40px auto;
+
+    text-align:center;
+}
+
+/* =====================================
+   RETRO GRADIENT TITLES
+===================================== */
+
+.retro-title{
+
+    font-size:4rem;
+
+    font-weight:bold;
+
+    text-transform:uppercase;
+
+    letter-spacing:4px;
+
+    margin-bottom:20px;
+
+    background:
+    linear-gradient(
+        90deg,
+        #00ffff,
+        #00ff88,
+        #ffee00,
+        #ff55aa
+    );
+
+    -webkit-background-clip:text;
+
+    -webkit-text-fill-color:transparent;
+
+    text-shadow:
+    0 0 20px rgba(0,255,255,0.4);
+}
+
+/* =====================================
+   NORMAL HEADINGS
+===================================== */
+
+h1{
+
+    font-size:2rem;
+
+    margin-bottom:20px;
+
+    text-shadow:
+    0 0 10px #00ff88,
+    0 0 25px #00ff88;
+}
+
+h2{
+
+    margin-bottom:15px;
+}
+
+/* =====================================
+   RETRO CORNER FRAME
+===================================== */
+
+.corner-frame{
+
+    position:relative;
+
+    padding:40px;
+
+    margin:20px auto;
+}
+
+.corner-frame::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:120px;
+    height:120px;
+
+    border-top:2px solid #00ff88;
+    border-left:2px solid #00ff88;
+}
+
+.corner-frame::after{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:0;
+    right:0;
+
+    width:120px;
+    height:120px;
+
+    border-bottom:2px solid #00ff88;
+    border-right:2px solid #00ff88;
+}
+
+/* =====================================
+   SYSTEM STATS
+===================================== */
+
+.sys-stats{
+
+    font-size:14px;
+
+    line-height:1.6;
+
+    opacity:.85;
+
+    text-align:left;
+
+    margin-bottom:30px;
+}
+
+/* =====================================
+   INPUTS
+===================================== */
+
+input{
+
+    background:#000;
+
+    color:#00ff88;
+
+    border:2px solid #00ff88;
+
+    padding:12px;
+
+    width:260px;
+
+    max-width:85%;
+
+    font-family:monospace;
+
+    border-radius:10px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+button{
+
+    background:transparent;
+
+    color:#00ff88;
+
+    border:2px solid #00ff88;
+
+    padding:12px 25px;
+
+    border-radius:12px;
+
+    font-family:monospace;
+
+    font-size:15px;
+
+    cursor:pointer;
+
+    transition:.25s;
+}
+
+button:hover{
+
+    background:#00ff88;
+
+    color:#000;
+
+    box-shadow:
+    0 0 15px #00ff88,
+    0 0 35px #00ff88;
+}
+
+/* =====================================
+   MEMORY CARDS
+===================================== */
+
+.memory-card{
+
+    width:95%;
+
+    max-width:800px;
+
+    margin:30px auto;
+
+    padding:25px;
+
+    background:
+    rgba(0,255,136,.03);
+
+    border:1px solid rgba(0,255,136,.25);
+
+    border-radius:20px;
+
+    box-shadow:
+    0 0 20px rgba(0,255,136,.15);
+}
+
+/* =====================================
+   MEMORY PHOTOS
+===================================== */
+
+.memory-photo{
+
+    width:100%;
+
+    max-width:280px;
+
+    display:block;
+
+    margin:20px auto;
+
+    border-radius:20px;
+
+    border:2px solid #00ff88;
+
+    box-shadow:
+    0 0 20px rgba(0,255,136,.4);
+}
+
+/* =====================================
+   TEXT
+===================================== */
+
+.memory-card p{
+
+    line-height:1.9;
+
+    max-width:650px;
+
+    margin:12px auto;
+}
+
+/* =====================================
+   LOADING BAR
+===================================== */
+
+.loading-box{
+
+    width:320px;
+
+    max-width:80%;
+
+    height:30px;
+
+    border:2px solid #00ff88;
+
+    margin:25px auto;
+
+    padding:3px;
+}
+
+.loading-fill{
+
+height:100%;
+
+width:70%;
+
+background:#00ff88;
+
+box-shadow:
+0 0 15px #00ff88;
+
+animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+
+0%{
+width:60%;
+}
+
+50%{
+width:75%;
+}
+
+100%{
+width:60%;
+}
+}
+
+/* =====================================
+   DIVIDERS
+===================================== */
+
+hr{
+
+    border:none;
+
+    border-top:
+    1px solid rgba(0,255,136,.3);
+
+    margin:25px 0;
+}
+
+/* =====================================
+   HASH TEXT
+===================================== */
+
+.hash{
+
+    opacity:.7;
+}
+
+/* =====================================
+   TERMINAL GLOW TEXT
+===================================== */
+
+#finalText{
+
+    text-shadow:
+    0 0 10px #00ff88,
+    0 0 20px #00ff88,
+    0 0 40px #00ff88;
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media(max-width:768px){
+
+    .retro-title{
+
+        font-size:2.3rem;
+
+        letter-spacing:2px;
+    }
+
+    h1{
+
+        font-size:1.5rem;
+    }
+
+    h2{
+
+        font-size:1.1rem;
+    }
+
+    .memory-card{
+
+        padding:18px;
+    }
+
+    button{
+
+        width:90%;
+
+        max-width:280px;
+    }
+
+    .sys-stats{
+
+        font-size:11px;
+    }
+
+    .corner-frame{
+
+        padding:25px;
+    }
+}

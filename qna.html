@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Questionnaire</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="corner-frame">
+
+<h1 class="retro-title">
+
+QUESTIONNAIRE
+
+</h1>
+
+<p>
+
+Please answer the following highly important questions.
+
+</p>
+
+<br>
+
+<button onclick="startQuestions()">
+
+BEGIN
+
+</button>
+
+<div id="questionArea"></div>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+`<div class="memory-card">
+
+<h2>Question 1</h2>
+
+<p>
+
+If you had to fight one horse-sized duck or 100 duck-sized horses?
+
+</p>
+
+<br>
+
+<input type="radio" name="q1"> Horse-sized Duck<br><br>
+
+<input type="radio" name="q1"> 100 Duck-sized Horses<br><br>
+
+<input type="radio" name="q1"> Join Them Instead<br><br>
+
+<input type="radio" name="q1"> Accept Defeat Immediately<br><br>
+
+<button onclick="nextQuestion()">
+
+Next
+
+</button>
+
+</div>`,
+
+`<div class="memory-card">
+
+<h2>Question 2</h2>
+
+<p>
+
+Which superpower would you actually use the most?
+
+</p>
+
+<br>
+
+<input type="radio" name="q2"> Teleportation<br><br>
+
+<input type="radio" name="q2"> Mind Reading<br><br>
+
+<input type="radio" name="q2"> Time Travel<br><br>
+
+<input type="radio" name="q2"> Unlimited Snacks<br><br>
+
+<button onclick="nextQuestion()">
+
+Next
+
+</button>
+
+</div>`,
+
+`<div class="memory-card">
+
+<h2>Question 3</h2>
+
+<p>
+
+You can know the answer to exactly one question.
+
+What would you ask?
+
+</p>
+
+<br>
+
+<input
+type="text"
+placeholder="Type your answer here">
+
+<br><br>
+
+<button onclick="nextQuestion()">
+
+Next
+
+</button>
+
+</div>`,
+
+`<div class="memory-card">
+
+<h2>Question 4</h2>
+
+<p>
+
+A penguin wearing sunglasses enters your room and says:
+
+"The mission has begun."
+
+What's your next move?
+
+</p>
+
+<br>
+
+<input type="radio" name="q4"> Follow Penguin<br><br>
+
+<input type="radio" name="q4"> Ask For Context<br><br>
+
+<input type="radio" name="q4"> Become Concerned<br><br>
+
+<input type="radio" name="q4"> Accept Fate<br><br>
+
+<button onclick="nextQuestion()">
+
+Next
+
+</button>
+
+</div>`,
+
+`<div class="memory-card">
+
+<h2>Question 5</h2>
+
+<p>
+
+If you could replay one moment from the last few years exactly once,
+
+which moment would you choose?
+
+</p>
+
+<br>
+
+<input
+type="text"
+placeholder="Type your answer here">
+
+<br><br>
+
+<button onclick="nextQuestion()">
+
+Finish
+
+</button>
+
+</div>`
+
+];
+
+let currentQuestion = 0;
+
+function startQuestions(){
+
+document.querySelector("button").style.display = "none";
+
+showQuestion();
+
+}
+
+function showQuestion(){
+
+document.getElementById("questionArea").innerHTML =
+questions[currentQuestion];
+
+}
+
+function nextQuestion(){
+
+currentQuestion++;
+
+if(currentQuestion < questions.length){
+
+showQuestion();
+
+}
+
+else{
+
+window.location.href = "wrapped.html";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
